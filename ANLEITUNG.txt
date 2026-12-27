@@ -1,0 +1,37 @@
+BOOKORA – KI-STUDIO & HÖRBUCH UPDATE
+
+Am iPhone: Die drei Dateien separat hochladen.
+1. app.js und sw.js ins Hauptverzeichnis des bestehenden GitHub-Repositories:
+   https://github.com/safayildiz99-netizen/Bookora/upload/main
+2. bookora.mjs in den vorhandenen api-Ordner:
+   https://github.com/safayildiz99-netizen/Bookora/upload/main/api
+Jeweils Commit changes. Die vorhandenen index.html, catalog.js, assets,
+package.json und vercel.json bleiben unverändert. Vercel deployt automatisch.
+Nach Ready Website neu laden (ggf. zweimal wegen Offline-Cache).
+
+KI-Chat, automatische Bucherstellung und KI-Stimmen verwenden GEMINI_API_KEY.
+Für kostenpflichtige KI-Anfragen müssen die bisherigen Vercel-Kontodaten
+USER1_PASSWORD, USER2_PASSWORD und SESSION_SECRET gesetzt und der Nutzer
+angemeldet sein. Namen standardmäßig Safa und Cousine.
+Geräte-Vorlesen funktioniert auch ohne KI-Key, sofern das Gerät eine
+Sprachausgabe unterstützt.
+
+Eigene Bücher werden privat auf dem aktuellen Gerät/Browser gespeichert.
+Nicht mit privater Cloud-Synchronisierung verwechseln.
+Veröffentlichen bedeutet: für die zwei angemeldeten Bookora-Nutzer teilen.
+Optional dauerhafte gemeinsame Online-Bibliothek:
+- Eigenes Supabase-Projekt erstellen und bookora-library.sql im SQL Editor
+  ausführen.
+- In Vercel Production SUPABASE_URL und SUPABASE_SERVICE_ROLE_KEY als Secret
+  eintragen. Schlüssel nie im GitHub-Repository hinterlegen.
+- Redeploy. Danach kann man Bücher in die gemeinsame Bibliothek stellen oder
+  die Veröffentlichung zurückziehen. Heruntergeladene lokale Kopien bleiben.
+- Bilddaten werden nur für die Veröffentlichung verkleinert; die lokale
+  Originaldatei bleibt unverändert.
+
+Gemini generiert WAV-Audio, ElevenLabs optional MP3.
+Die vordefinierte Stimme Leda klingt jugendlich; keine echte Kinderstimme.
+Gemini-Anfragen können kostenpflichtig sein. Keine API-Schlüssel enthalten.
+Getestet: JS-Syntax, Anmeldung und Zugriffsschutz, Buch-, Chat-, Bild- und
+Sprachendpunkte mit simulierten Anbieterantworten. Keine Live-API-Aufrufe.
+Browser-End-to-End-Test war wegen fehlender Chromium-Installation nicht möglich.
