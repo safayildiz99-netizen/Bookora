@@ -1,0 +1,30 @@
+BOOKORA – GEMINI UPDATE FÜR VERCEL
+==================================
+1. ZIP entpacken. In GitHub im bestehenden Repository Bookora die enthaltenen
+   Dateien app.js, sw.js, package.json, vercel.json und den Ordner api hochladen.
+   Die bisherigen Dateien index.html, catalog.js und assets NICHT löschen!
+2. Vercel > Settings > Environment Variables für Production:
+   GEMINI_API_KEY = dein vorhandener Google AI Studio API-Key (Secret).
+   USER1_PASSWORD = eigenes starkes Passwort (mindestens 12 Zeichen).
+   USER2_PASSWORD = anderes starkes Passwort (mindestens 12 Zeichen).
+   SESSION_SECRET = neuer zufälliger Schlüssel (mindestens 32 Zeichen).
+   Mac Terminal: openssl rand -hex 32
+   Die Ausgabe als Secret in Vercel speichern, nicht auf GitHub.
+   Optionale Namen: USER1_NAME (Standard Safa), USER2_NAME (Standard Cousine).
+   Optional ELEVENLABS_API_KEY für natürliche Hörbuchstimmen.
+3. Vercel neu deployen. Bei Build-Einstellungen Other, Root ./, keine
+   Build-Anweisung, Ausgabe ".". Node.js 22 oder 24.
+4. Bookora öffnen, ggf. neu laden, "Gemeinsam" wählen und mit einem der
+   Benutzerkonten einloggen. "KI-Buch erstellen" wählen. Im Editor
+   "Alle Kapitel illustrieren" oder "KI-Cover erstellen" anklicken.
+5. API-Anfragen können kostenpflichtig sein. Prüfe Kontingente und Kosten
+   beim Anbieter. Kein Key gehört in HTML, JavaScript oder GitHub.
+
+Lokale Bücher und bestehende Bibliothek bleiben erhalten. Die gemeinsame
+geräteübergreifende Bibliothek braucht noch eine dauerhafte Datenbank;
+sie wird auf Vercel nicht vorgetäuscht. Geräte-Vorlesen bleibt verfügbar;
+natürliche Hörbuchstimmen erfordern optional ElevenLabs.
+Modelle: Gemini 3.8 Flash, Gemini 3.1 Flash Image; optional über 
+GEMINI_TEXT_MODEL und GEMINI_IMAGE_MODEL änderbar.
+Die Endpunkte wurden mit simulierten Anbieterantworten getestet. Ein echter
+Google-/Vercel-Live-Test ist ohne Zugriff auf dein Projekt nicht erfolgt.
